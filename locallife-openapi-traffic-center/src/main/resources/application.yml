@@ -1,0 +1,25 @@
+# ======    KsBoot 推荐配置        =====
+# =====================================
+# 开启 access log，日志位置：${LOG_HOME}/access.log
+logging:
+  access:
+    enabled: true
+
+spring: # 设置当前应用的名称和 BizDef，必填
+  application:
+    name: locallife-openapi-traffic-center
+    use-standardized-name: false
+    biz-def: LOCALLIFE_OPENAPI
+
+ksboot:
+  data-sources:
+    - name: locallifeOpenapiTraffic
+      for-candidate: locallifeOpenapiTrafficTest
+  krpc:
+    enabled: true
+
+locallife:
+  service:
+    type: service
+
+

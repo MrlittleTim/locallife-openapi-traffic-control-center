@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>kuaishou</groupId>
+        <artifactId>locallife-openapi-traffic-center-parent</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>locallife-openapi-traffic-center-common</artifactId>
+
+    <dependencies>
+        <!-- 工程内部依赖 -->
+        <dependency>
+            <groupId>kuaishou</groupId>
+            <artifactId>locallife-openapi-traffic-center-client</artifactId>
+        </dependency>
+        <!-- 本地生活依赖 -->
+        <dependency>
+            <groupId>kuaishou</groupId>
+            <artifactId>locallife-framework-common</artifactId>
+        </dependency>
+        <!-- 基础组件 -->
+        <dependency>
+            <groupId>kuaishou</groupId>
+            <artifactId>infra-framework-datasource</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.kuaishou.kwaishop</groupId>
+            <artifactId>kwaishop-merchant-utils-adapter-db</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.kuaishou.infra.boot</groupId>
+            <artifactId>ks-boot-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>kuaishou</groupId>
+            <artifactId>infra-framework-datasource-mybatis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.mybatis.spring.boot</groupId>
+            <artifactId>mybatis-spring-boot-starter</artifactId>
+        </dependency>
+        <!-- Test -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- 三方依赖 -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+</project>

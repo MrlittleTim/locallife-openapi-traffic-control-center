@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package kuaishou.locallife.openapi.traffic.center;
+
+import "locallife_openapi_traffic_common.proto";
+
+option java_multiple_files = true;
+option java_package = "com.kuaishou.locallife.openapi.traffic.center.protobuf";
+option java_outer_classname = "LocallifeOpenapiTrafficCenterExampleServiceProto";
+
+
+message ExampleMethodRequest {
+  TrafficExampleObject example_object = 1; // ...
+}
+
+message ExampleMethodResponse {
+  bool success = 1; // ...
+}
+
+// grpc service example, 命名可能不包含example段，则直接为LocallifeOpenapiTrafficService
+service LocallifeOpenapiTrafficExampleService {
+  rpc ExampleMethod (ExampleMethodRequest ) returns (ExampleMethodResponse);
+}
