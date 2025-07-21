@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package kuaishou.locallife.openapi.traffic.center;
+
+import "locallife_openapi_traffic_release_dto.proto";
+
+option java_multiple_files = true;
+option java_package = "com.kuaishou.locallife.openapi.traffic.release.center.protobuf";
+option java_outer_classname = "LocallifeOpenapiTrafficReleaseCenterExampleServiceProto";
+
+// 流量释放服务
+service TrafficReleaseService {
+//  rpc QueryBacklog(TrafficStatsReq) returns (TrafficStats);
+//  rpc ReleaseTraffic(ReleaseReq) returns (ReleaseResult);
+}

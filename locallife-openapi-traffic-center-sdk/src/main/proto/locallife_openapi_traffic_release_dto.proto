@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package kuaishou.locallife.openapi.traffic.center;
+
+option java_multiple_files = true;
+option java_package = "com.kuaishou.locallife.openapi.traffic.release.center.protobuf";
+option java_outer_classname = "LocallifeOpenapiTrafficReleaseCenterDtoProto";
+
+//message ReleaseReq {
+//  int64 task_id = 1;
+//}
+//
+//message ReleaseResult {
+//  bool is_success = 1;         // true-成功 false-失败
+//  int32 failure_code = 2;      // 失败code 200-成功；300-限流 400-熔断 500-超时 600-未知异常
+//  int32 backlog_count = 3;     // 积压请求数
+//  double current_rate = 4;     // 当前释放速率
+//  double limit_rate = 5;       // 当前三方配置的限流值，并不是三方实际动态限流
+//  int64 duration = 6;         // 本次请求总耗时
+//}
+//
+//message TrafficStatsReq {
+//  int32 page_size = 1;
+//}
+//
+//message TrafficStats {
+//  int32 backlog_count = 1;      // 积压请求数
+//  double current_rate = 2;    // 当前释放速率
+//  int32 system_load = 3;        // 系统负载百分比
+//  int32 cur_case_id = 4;         // 当前执行的caseId
+//  int32 pre_case_id = 5;         // 上一个执行完成的caseId
+//  int32 next_case_id = 6;        // 下一个待执行的caseId
+//  int32 pending_case_num = 7;    // 待执行的case数量
+//  repeated int64 task_ids = 8;    // 待释放的任务ID
+//}

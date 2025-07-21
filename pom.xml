@@ -1,575 +1,114 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-            
-  
-  
-  
   <modelVersion>4.0.0</modelVersion>
-            
-  
-  
-  
   <!-- 继承 ks-boot-root-pom 而非 kuaishou-root-pom，勿改! -->
-            
-  
-  
-  
   <!-- 如果提示版本找不到，需要根据文档调整：https://docs.corp.kuaishou.com/d/home/fcADJVKQJ1HpilabAdNR_emnm#section=h.oo26lcd91d0d -->
-            
-  
-  
-  
   <parent>
-                        
-    
-    
-    
     <groupId>com.kuaishou.infra.boot</groupId>
-                        
-    
-    
-    
     <artifactId>ks-boot-root-pom</artifactId>
-                        
-    
-    
-    
-    <version>release-202507181100</version>
-                        
-    
-    
-    
+    <version>release-202507181200</version>
     <relativePath/>
-                    
-  
-  
-  
   </parent>
-            
-  
-  
-  
-  <groupId>kuaishou</groupId>
-            
-  
-  
-  
-  <artifactId>locallife-openapi-traffic-center-parent</artifactId>
-            
-  
-  
-  
-  <version>${revision}</version>
-            
-  
-  
-  
-  <packaging>pom</packaging>
-            
-  
-  
-  
-  <name>${project.artifactId}</name>
-            
-  
-  
-  
-  <description>${project.name}</description>
-            
-  
-  
-  
-  <!-- FIXME git 地址请生成后自行填写 -->
-            
-  
-  
-  
-  <scm>
-                        
-    
-    
-    
-    <connection>scm:git:</connection>
-                        
-    
-    
-    
-    <developerConnection>scm:git:</developerConnection>
-                        
-    
-    
-    
-    <url/>
-                        
-    
-    
-    
-    <tag>HEAD</tag>
-                    
-  
-  
-  
-  </scm>
-            
-  
-  
-  
-  <!-- 开发人员说明 -->
-            
-  
-  
-  
-  <developers>
-                        
-    
-    
-    
-    <developer>
-                                    
-      
-      
-      
-      <name>yinhang</name>
-                                
-    
-    
-    
-    </developer>
-                    
-  
-  
-  
-  </developers>
-            
-  
-  
-  
-  <properties>
-                        
-    
-    
-    
-    <!-- 当前工程版本号 -->
-                        
-    
-    
-    
-    <revision>1.0.0-SNAPSHOT</revision>
-                    
-  
-  
-  
-  </properties>
-            
-  
-  
-  
-  <dependencyManagement>
-                        
-    
-    
-    
-    <dependencies>
-                                    
-      
-      
-      
-      <dependency>
-                                                
-        
-        
-        
-        <groupId>kuaishou</groupId>
-                                                
-        
-        
-        
-        <artifactId>locallife-openapi-traffic-center-common</artifactId>
-                                                
-        
-        
-        
-        <version>${revision}</version>
-                                            
-      
-      
-      
-      </dependency>
-                                    
-      
-      
-      
-      <dependency>
-                                                
-        
-        
-        
-        <groupId>kuaishou</groupId>
-                                                
-        
-        
-        
-        <artifactId>locallife-openapi-traffic-center-client</artifactId>
-                                                
-        
-        
-        
-        <version>${revision}</version>
-                                            
-      
-      
-      
-      </dependency>
-                                
-    
-    
-    
-    </dependencies>
-                    
-  
-  
-  
-  </dependencyManagement>
-            
-  
-  
-  
-  <profiles>
-                        
-    
-    
-    
-    <profile>
-                                    
-      
-      
-      
-      <id>dev</id>
-                                    
-      
-      
-      
-      <properties>
-                                                
-        
-        
-        
-        <!-- 用于替换 application.yml 中的变量 -->
-                                                
-        
-        
-        
-        <mvn.profile.active>dev</mvn.profile.active>
-                                            
-      
-      
-      
-      </properties>
-                                    
-      
-      
-      
-      <activation>
-                                                
-        
-        
-        
-        <activeByDefault>true</activeByDefault>
-                                            
-      
-      
-      
-      </activation>
-                                    
-      
-      
-      
-      <modules>
-                                                
-        
-        
-        
-        <module>locallife-openapi-traffic-center</module>
-                                                
-        
-        
-        
-        <module>locallife-openapi-traffic-center-task</module>
-                                                
-        
-        
-        
-        <module>locallife-openapi-traffic-center-common</module>
-                                                
-        
-        
-        
-        <module>locallife-openapi-traffic-center-client</module>
-                                            
-      
-      
-      
-      </modules>
-                                
-    
-    
-    
-    </profile>
-                        
-    
-    
-    
-    <profile>
-                                    
-      
-      
-      
-      <id>test</id>
-                                    
-      
-      
-      
-      <modules>
-                                                
-        
-        
-        
-        <module>locallife-openapi-traffic-center</module>
-                                                
-        
-        
-        
-        <module>locallife-openapi-traffic-center-task</module>
-                                                
-        
-        
-        
-        <module>locallife-openapi-traffic-center-common</module>
-                                                
-        
-        
-        
-        <module>locallife-openapi-traffic-center-client</module>
-                                            
-      
-      
-      
-      </modules>
-                                    
-      
-      
-      
-      <properties>
-                                                
-        
-        
-        
-        <!-- 用于替换 application.yml 中的变量 -->
-                                                
-        
-        
-        
-        <mvn.profile.active>test</mvn.profile.active>
-                                            
-      
-      
-      
-      </properties>
-                                
-    
-    
-    
-    </profile>
-                        
-    
-    
-    
-    <profile>
-                                    
-      
-      
-      
-      <id>prod</id>
-                                    
-      
-      
-      
-      <modules>
-                                                
-        
-        
-        
-        <module>locallife-openapi-traffic-center</module>
-                                                
-        
-        
-        
-        <module>locallife-openapi-traffic-center-task</module>
-                                                
-        
-        
-        
-        <module>locallife-openapi-traffic-center-common</module>
-                                                
-        
-        
-        
-        <module>locallife-openapi-traffic-center-client</module>
-                                            
-      
-      
-      
-      </modules>
-                                    
-      
-      
-      
-      <properties>
-                                                
-        
-        
-        
-        <!-- 用于替换 application.yml 中的变量 -->
-                                                
-        
-        
-        
-        <mvn.profile.active>prod</mvn.profile.active>
-                                            
-      
-      
-      
-      </properties>
-                                
-    
-    
-    
-    </profile>
-                        
-    
-    
-    
-    <profile>
-                                    
-      
-      
-      
-      <id>release-sdk</id>
-                                    
-      
-      
-      
-      <modules>
-                                                
-        
-        
-        
-        <module>locallife-openapi-traffic-center-client</module>
-                                            
-      
-      
-      
-      </modules>
-                                
-    
-    
-    
-    </profile>
-                    
-  
-  
-  
-  </profiles>
-            
-  
-  
-  
-  <build>
-                        
-    
-    
-    
-    <plugins>
-                                    
-      
-      
-      
-      <plugin>
-                                                
-        
-        
-        
-        <groupId>org.codehaus.mojo</groupId>
-                                                
-        
-        
-        
-        <artifactId>flatten-maven-plugin</artifactId>
-                                            
-      
-      
-      
-      </plugin>
-                                    
-      
-      
-      
-      <!-- checkstyle beta版本 -->
-                                    
-      
-      
-      
-      <plugin>
-                                                
-        
-        
-        
-        <groupId>org.apache.maven.plugins</groupId>
-                                                
-        
-        
-        
-        <artifactId>maven-checkstyle-plugin</artifactId>
-                                            
-      
-      
-      
-      </plugin>
-                                
-    
-    
-    
-    </plugins>
-                    
-  
-  
-  
-  </build>
-        
-  
-  
-  
-  <modules>
-                  
-    
-    
-    
-    <module>locallife-openapi-traffic-center</module>
-                  
-    
-    
-    
-    <module>locallife-openapi-traffic-center-client</module>
-              
-    
-    
-    <module>locallife-openapi-traffic-center-common</module>
-          
-    
-    <module>locallife-openapi-traffic-center-task</module>
-      
-  </modules>
-      
 
+  <groupId>kuaishou</groupId>
+  <artifactId>locallife-openapi-traffic-control-center</artifactId>
+  <version>${revision}</version>
+  <packaging>pom</packaging>
+
+  <name>${project.artifactId}</name>
+  <description>${project.name}</description>
+
+  <!-- FIXME git 地址请生成后自行填写 -->
+  <scm>
+    <connection>scm:git:</connection>
+    <developerConnection>scm:git:</developerConnection>
+    <url/>
+    <tag>HEAD</tag>
+  </scm>
+
+  <properties>
+    <!-- 当前工程版本号 -->
+    <revision>1.0.0-SNAPSHOT</revision>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>kuaishou</groupId>
+        <artifactId>locallife-openapi-traffic-center-component</artifactId>
+        <version>${revision}</version>
+      </dependency>
+      <dependency>
+        <groupId>kuaishou</groupId>
+        <artifactId>locallife-openapi-traffic-center-sdk</artifactId>
+        <version>${revision}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <profiles>
+    <profile>
+      <id>dev</id>
+      <properties>
+        <!-- 用于替换 application.yml 中的变量 -->
+        <mvn.profile.active>dev</mvn.profile.active>
+      </properties>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      <modules>
+        <module>locallife-openapi-traffic-center-sdk</module>
+        <module>locallife-openapi-traffic-center-task</module>
+        <module>locallife-openapi-traffic-center-component</module>
+        <module>locallife-openapi-traffic-center-service</module>
+      </modules>
+    </profile>
+    <profile>
+      <id>test</id>
+      <modules>
+        <module>locallife-openapi-traffic-center-sdk</module>
+        <module>locallife-openapi-traffic-center-task</module>
+        <module>locallife-openapi-traffic-center-component</module>
+        <module>locallife-openapi-traffic-center-service</module>
+      </modules>
+      <properties>
+        <!-- 用于替换 application.yml 中的变量 -->
+        <mvn.profile.active>test</mvn.profile.active>
+      </properties>
+    </profile>
+    <profile>
+      <id>prod</id>
+      <modules>
+        <module>locallife-openapi-traffic-center-sdk</module>
+        <module>locallife-openapi-traffic-center-task</module>
+        <module>locallife-openapi-traffic-center-component</module>
+        <module>locallife-openapi-traffic-center-service</module>
+      </modules>
+      <properties>
+        <!-- 用于替换 application.yml 中的变量 -->
+        <mvn.profile.active>prod</mvn.profile.active>
+      </properties>
+    </profile>
+    <profile>
+      <id>release-sdk</id>
+      <modules>
+        <module>locallife-openapi-traffic-center-sdk</module>
+      </modules>
+    </profile>
+  </profiles>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>flatten-maven-plugin</artifactId>
+      </plugin>
+      <!-- checkstyle beta版本 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
 
 </project>

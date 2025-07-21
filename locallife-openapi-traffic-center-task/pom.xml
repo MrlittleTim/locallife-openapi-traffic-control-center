@@ -4,7 +4,7 @@
 
     <parent>
         <groupId>kuaishou</groupId>
-        <artifactId>locallife-openapi-traffic-center-parent</artifactId>
+        <artifactId>locallife-openapi-traffic-control-center</artifactId>
         <version>${revision}</version>
     </parent>
 
@@ -14,11 +14,11 @@
         <!-- 工程内部依赖 -->
         <dependency>
             <groupId>kuaishou</groupId>
-            <artifactId>locallife-openapi-traffic-center-client</artifactId>
+            <artifactId>locallife-openapi-traffic-center-sdk</artifactId>
         </dependency>
         <dependency>
             <groupId>kuaishou</groupId>
-            <artifactId>locallife-openapi-traffic-center-common</artifactId>
+            <artifactId>locallife-openapi-traffic-center-component</artifactId>
         </dependency>
         <!-- 基础组件 -->
         <dependency>
