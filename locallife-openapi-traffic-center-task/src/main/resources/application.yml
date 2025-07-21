@@ -2,12 +2,12 @@ spring:
   application:
     name: locallife-openapi-traffic-center-task
     use-standardized-name: false
-    biz-def: LOCALLIFE_OPENAPI
+#    biz-def: LOCALLIFE_OPENAPI
 
-ksboot:
-  data-sources:
-    - name: locallifeOpenapiTraffic
-      for-candidate: locallifeOpenapiTrafficTest
+#ksboot:
+#  data-sources:
+#    - name: locallifeOpenapiTraffic
+#      for-candidate: locallifeOpenapiTrafficTest
 
 locallife:
   service:
