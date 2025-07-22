@@ -1,7 +1,6 @@
 package com.kuaishou.locallife.openapi.traffic.test;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,10 +20,10 @@ public class TrafficReleaseTest extends SpringBaseTest {
 
     @Test
     public void test() {
-        TrafficStats trafficStats = trafficReleaseSDK.queryBacklog(100);
+        TrafficStats trafficStats = trafficReleaseSDK.queryBacklog(5000);
         List<Long> taskIds = trafficStats.getTaskIds();
         taskIds.forEach(taskId -> {
-            ReleaseResult result = trafficReleaseSDK.releaseTraffic(taskId);
+            ReleaseResult result = trafficReleaseSDK.releaseTraffic(taskId, 1);
             System.out.println(result);
         });
     }

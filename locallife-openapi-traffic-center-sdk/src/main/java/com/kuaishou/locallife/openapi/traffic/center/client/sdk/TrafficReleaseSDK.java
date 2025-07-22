@@ -9,5 +9,5 @@ public interface TrafficReleaseSDK {
     TrafficStats queryBacklog(int pageSize);
 
     // 流量释放执行（执行里面会嵌入验证Case）
-    ReleaseResult releaseTraffic(Long taskId);
+    ReleaseResult releaseTraffic(Long taskId, int caseId);
 }

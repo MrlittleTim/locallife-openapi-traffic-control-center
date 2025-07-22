@@ -217,9 +217,6 @@ public class TrafficReleaseSDKImpl implements TrafficReleaseSDK {
             stats.setTaskIds(trafficQueue.getTaskIds(pageSize));
 
             // Case信息
-            stats.setCurCaseId(trafficQueue.getCurrentCaseId());
-            stats.setPreCaseId(trafficQueue.getPreviousCaseId());
-            stats.setNextCaseId(trafficQueue.getNextCaseId());
             stats.setPendingCaseNum(trafficQueue.getPendingCaseCount());
 
             // 系统性能信息
@@ -238,7 +235,7 @@ public class TrafficReleaseSDKImpl implements TrafficReleaseSDK {
     }
 
     @Override
-    public ReleaseResult releaseTraffic(Long taskId) {
+    public ReleaseResult releaseTraffic(Long taskId, int caseId) {
         long startTime = System.currentTimeMillis();
         ReleaseResult result = new ReleaseResult();
 
@@ -326,9 +323,6 @@ public class TrafficReleaseSDKImpl implements TrafficReleaseSDK {
         stats.setBacklogCount(NumberConstants.ZERO_INT);
         stats.setCurrentRate(NumberConstants.ZERO_DOUBLE);
         stats.setSystemLoad(NumberConstants.ZERO_INT);
-        stats.setCurCaseId(NumberConstants.ZERO_INT);
-        stats.setPreCaseId(NumberConstants.ZERO_INT);
-        stats.setNextCaseId(NumberConstants.ZERO_INT);
         stats.setPendingCaseNum(NumberConstants.ZERO_INT);
         stats.setTaskIds(new ArrayList<>());
         return stats;
