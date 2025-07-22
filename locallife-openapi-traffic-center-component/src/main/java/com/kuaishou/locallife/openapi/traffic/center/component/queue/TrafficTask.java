@@ -17,13 +17,28 @@ public class TrafficTask implements Delayed {
 
     private Long taskId;
     private int priority;           // 优先级，数值越小优先级越高
-    private int caseId;            // 案例ID
+    private int caseId;             // 测试场景ID (1-5 对应 SC_01, SC_02, SC_03, EX_01, EX_02)
     private LocalDateTime createTime;
     private LocalDateTime scheduleTime; // 计划执行时间
     private int retryCount;        // 重试次数
     private int maxRetryCount;     // 最大重试次数
     private TaskStatus status;     // 任务状态
     private String taskData;       // 任务数据
+
+    public TrafficTask() {
+        this.caseId = 1; // 默认为第一个场景
+    }
+
+    public TrafficTask(Long taskId, int priority) {
+        this.taskId = taskId;
+        this.priority = priority;
+        this.caseId = 1; // 默认为第一个场景
+        this.createTime = LocalDateTime.now();
+        this.scheduleTime = LocalDateTime.now();
+        this.retryCount = 0;
+        this.maxRetryCount = 3;
+        this.status = TaskStatus.PENDING;
+    }
 
     public TrafficTask(Long taskId, int priority, int caseId) {
         this.taskId = taskId;
@@ -39,6 +54,8 @@ public class TrafficTask implements Delayed {
     @Override
     public long getDelay(TimeUnit unit) {
         long delay = scheduleTime.compareTo(LocalDateTime.now());
+        // 确保返回非负数（已到期时返回0）
+        delay = Math.max(0, delay);
         return unit.convert(delay, TimeUnit.SECONDS);
     }
 
@@ -64,11 +81,11 @@ public class TrafficTask implements Delayed {
      * 任务状态枚举
      */
     public enum TaskStatus {
-        PENDING,    // 待执行
-        RUNNING,    // 执行中
-        SUCCESS,    // 执行成功
-        FAILED,     // 执行失败
-        RETRYING    // 重试中
+        PENDING,    // 待释放
+        RUNNING,    // 释放中
+        SUCCESS,    // 释放成功
+        FAILED,     // 释放失败
+//        RETRYING    // 重试中
     }
 
     /**
@@ -83,7 +100,7 @@ public class TrafficTask implements Delayed {
      */
     public void incrementRetry() {
         this.retryCount++;
-        this.status = TaskStatus.RETRYING;
+//        this.status = TaskStatus.RETRYING;
         // 延迟重试时间（指数退避）
         this.scheduleTime = LocalDateTime.now().plusSeconds((long) Math.pow(2, retryCount));
     }

@@ -59,7 +59,7 @@ public class NumberConstants {
     /**
      * 默认每秒许可数
      */
-    public static final double DEFAULT_PERMITS_PER_SECOND = 10.0;
+    public static final double DEFAULT_PERMITS_PER_SECOND = 5.0;
 
     /**
      * 默认最大突发时间（秒）
@@ -144,7 +144,7 @@ public class NumberConstants {
     /**
      * 最大速率限制
      */
-    public static final double MAX_RATE_LIMIT = 100.0;
+    public static final double MAX_RATE_LIMIT = 1000.0; // 增加最大限制以支持高QPS测试
 
     // TrafficReleaseSDK 相关常量
 
@@ -161,27 +161,12 @@ public class NumberConstants {
     /**
      * 系统监控工作线程间隔（秒）
      */
-    public static final int SYSTEM_MONITOR_INTERVAL_SECONDS = 10;
-
-    /**
-     * 模拟处理基础时间（毫秒）
-     */
-    public static final int SIMULATE_BASE_PROCESSING_TIME_MILLIS = 50;
-
-    /**
-     * 模拟处理随机时间范围（毫秒）
-     */
-    public static final int SIMULATE_RANDOM_TIME_RANGE_MILLIS = 100;
-
-    /**
-     * 模拟流量释放随机时间范围（毫秒）
-     */
-    public static final int SIMULATE_RELEASE_RANDOM_TIME_RANGE_MILLIS = 200;
+    public static final int SYSTEM_MONITOR_INTERVAL_SECONDS = 1; // 改为1秒间隔以支持更精确的测试
 
     /**
      * 异步流量释放基础处理时间（毫秒）
      */
-    public static final int ASYNC_RELEASE_BASE_TIME_MILLIS = 100;
+    public static final int ASYNC_RELEASE_BASE_TIME_MILLIS = 200; // 减少处理时间以支持高QPS
 
     /**
      * 流量释放超时时间（秒）
@@ -251,4 +236,116 @@ public class NumberConstants {
      * 未知异常响应码
      */
     public static final int UNKNOWN_ERROR_CODE = 600;
+
+    // 测试场景相关常量
+
+    /**
+     * SC-01 恒定QPS值
+     */
+    public static final double SC_01_CONSTANT_QPS = 5.0;
+
+    /**
+     * SC-01 执行时长（秒）
+     */
+    public static final int SC_01_DURATION_SECONDS = 60;
+
+    /**
+     * SC-01 速率波动容忍度（百分比）
+     */
+    public static final double SC_01_RATE_TOLERANCE = 0.1; // 10%
+
+    /**
+     * SC-02 初始QPS值
+     */
+    public static final double SC_02_INITIAL_QPS = 5.0;
+
+    /**
+     * SC-02 提升后QPS值
+     */
+    public static final double SC_02_UPGRADED_QPS = 20.0;
+
+    /**
+     * SC-02 速率切换延迟（秒）
+     */
+    public static final int SC_02_RATE_CHANGE_DELAY_SECONDS = 10;
+
+    /**
+     * SC-02 速率切换容忍延迟（秒）
+     */
+    public static final int SC_02_RATE_CHANGE_TOLERANCE_SECONDS = 1;
+
+    /**
+     * SC-03 正常QPS值
+     */
+    public static final double SC_03_NORMAL_QPS = 10.0;
+
+    /**
+     * SC-03 服务暂停前运行时间（秒）
+     */
+    public static final int SC_03_SERVICE_PAUSE_AFTER_SECONDS = 10;
+
+    /**
+     * SC-03 服务暂停持续时间（秒）
+     */
+    public static final int SC_03_SERVICE_PAUSE_DURATION_SECONDS = 5;
+
+    /**
+     * SC-03 恢复目标速率达成时间（秒）
+     */
+    public static final int SC_03_RECOVERY_TARGET_SECONDS = 5;
+
+    /**
+     * SC-03 恢复速率达成比例
+     */
+    public static final double SC_03_RECOVERY_RATE_RATIO = 0.9; // 90%
+
+    /**
+     * EX-01 初始QPS值
+     */
+    public static final double EX_01_INITIAL_QPS = 50.0;
+
+    /**
+     * EX-01 过载阈值QPS
+     */
+    public static final double EX_01_OVERLOAD_THRESHOLD_QPS = 500.0;
+
+    /**
+     * EX-01 最大错误率
+     */
+    public static final double EX_01_MAX_ERROR_RATE = 0.05; // 5%
+
+    /**
+     * EX-01 QPS增长速率（每秒增加的QPS）
+     */
+    public static final double EX_01_QPS_INCREMENT_RATE = 10.0;
+
+    /**
+     * EX-02 低QPS值
+     */
+    public static final double EX_02_LOW_QPS = 5.0;
+
+    /**
+     * EX-02 高QPS值
+     */
+    public static final double EX_02_HIGH_QPS = 20.0;
+
+    /**
+     * EX-02 切换间隔（秒）
+     */
+    public static final int EX_02_SWITCH_INTERVAL_SECONDS = 3;
+
+    /**
+     * EX-02 平均吞吐偏差容忍度（百分比）
+     */
+    public static final double EX_02_THROUGHPUT_DEVIATION_TOLERANCE = 0.15; // 15%
+
+    /**
+     * EX-02 低速率成功率
+     */
+    public static final double EX_02_LOW_RATE_SUCCESS_RATE = 0.95; // 95%
+
+    /**
+     * EX-02 高速率成功率
+     */
+    public static final double EX_02_HIGH_RATE_SUCCESS_RATE = 0.85; // 85%
 }

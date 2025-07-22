@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Component;
 
+import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 
 /**
@@ -32,7 +33,7 @@ public class TrafficQueue {
      * 添加任务到队列
      */
     public boolean addTask(TrafficTask task) {
-//        lock.writeLock().lock();
+        lock.writeLock().lock();
         try {
             if (taskMap.containsKey(task.getTaskId())) {
                 log.warn("Task already exists: {}", task.getTaskId());
@@ -41,11 +42,9 @@ public class TrafficQueue {
 
             taskQueue.offer(task);
             taskMap.put(task.getTaskId(), task);
-            log.info("Added task to queue: taskId={}, caseId={}, priority={}",
-                    task.getTaskId(), task.getCaseId(), task.getPriority());
             return true;
         } finally {
-//            lock.writeLock().unlock();
+            lock.writeLock().unlock();
         }
     }
 
@@ -59,43 +58,8 @@ public class TrafficQueue {
                 successCount++;
             }
         }
+        log.info("addTasks to queue: successCount{}", successCount);
         return successCount;
-    }
-
-    /**
-     * 获取下一个待执行的任务（非阻塞）
-     */
-    public TrafficTask pollTask() {
-        lock.writeLock().lock();
-        try {
-            TrafficTask task = taskQueue.poll();
-            if (task != null) {
-                task.setStatus(TrafficTask.TaskStatus.RUNNING);
-                currentCaseId.set(task.getCaseId());
-                log.info("Polled task from queue: taskId={}, caseId={}",
-                        task.getTaskId(), task.getCaseId());
-            }
-            return task;
-        } finally {
-            lock.writeLock().unlock();
-        }
-    }
-
-    /**
-     * 获取下一个待执行的任务（阻塞）
-     */
-    public TrafficTask takeTask() throws InterruptedException {
-        TrafficTask task = taskQueue.take();
-        lock.writeLock().lock();
-        try {
-            task.setStatus(TrafficTask.TaskStatus.RUNNING);
-            currentCaseId.set(task.getCaseId());
-            log.info("Took task from queue: taskId={}, caseId={}",
-                    task.getTaskId(), task.getCaseId());
-            return task;
-        } finally {
-            lock.writeLock().unlock();
-        }
     }
 
     /**
@@ -114,15 +78,8 @@ public class TrafficQueue {
                             taskId, task.getCaseId());
                 } else {
                     task.setStatus(TrafficTask.TaskStatus.FAILED);
-                    if (task.canRetry()) {
-                        task.incrementRetry();
-                        taskQueue.offer(task);
-                        log.info("Task failed, retry scheduled: taskId={}, retryCount={}",
-                                taskId, task.getRetryCount());
-                    } else {
-                        taskMap.remove(taskId);
-                        log.warn("Task failed permanently: taskId={}, maxRetries exceeded", taskId);
-                    }
+                    taskMap.remove(taskId);
+                    log.warn("Task failed permanently: taskId={}, maxRetries exceeded", taskId);
                 }
             }
         } finally {
@@ -149,8 +106,7 @@ public class TrafficQueue {
         lock.readLock().lock();
         try {
             return taskQueue.stream()
-                    .filter(task -> task.getStatus() == TrafficTask.TaskStatus.PENDING
-                            || task.getStatus() == TrafficTask.TaskStatus.RETRYING)
+                    .filter(task -> task.getStatus() == TrafficTask.TaskStatus.PENDING)
                     .limit(pageSize)
                     .map(TrafficTask::getTaskId)
                     .collect(Collectors.toList());
@@ -166,8 +122,7 @@ public class TrafficQueue {
         lock.readLock().lock();
         try {
             return (int) taskQueue.stream()
-                    .filter(task -> task.getStatus() == TrafficTask.TaskStatus.PENDING
-                            || task.getStatus() == TrafficTask.TaskStatus.RETRYING)
+                    .filter(task -> task.getStatus() == TrafficTask.TaskStatus.PENDING)
                     .map(TrafficTask::getCaseId)
                     .distinct()
                     .count();
@@ -183,8 +138,7 @@ public class TrafficQueue {
         lock.readLock().lock();
         try {
             return taskQueue.stream()
-                    .filter(task -> task.getStatus() == TrafficTask.TaskStatus.PENDING
-                            || task.getStatus() == TrafficTask.TaskStatus.RETRYING)
+                    .filter(task -> task.getStatus() == TrafficTask.TaskStatus.PENDING)
                     .mapToInt(TrafficTask::getCaseId)
                     .min()
                     .orElse(nextCaseId.get());
@@ -243,7 +197,7 @@ public class TrafficQueue {
     /**
      * 队列统计信息
      */
-    @lombok.Data
+    @Data
     public static class QueueStats {
         private int totalTasks;
         private int pendingTasks;

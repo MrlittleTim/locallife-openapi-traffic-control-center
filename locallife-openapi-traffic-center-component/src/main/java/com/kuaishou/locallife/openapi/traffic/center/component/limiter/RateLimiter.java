@@ -20,7 +20,7 @@ import lombok.extern.slf4j.Slf4j;
 @Component
 public class RateLimiter {
 
-    private volatile double permitsPerSecond = NumberConstants.DEFAULT_PERMITS_PER_SECOND; // 默认每秒10个请求
+    private volatile double permitsPerSecond = NumberConstants.DEFAULT_PERMITS_PER_SECOND; // 默认每秒5个请求
     private volatile double maxBurstSeconds = NumberConstants.DEFAULT_MAX_BURST_SECONDS;   // 最大突发时间
     private volatile double storedPermits = NumberConstants.INITIAL_STORED_PERMITS;     // 当前存储的令牌数
     private volatile double maxPermits;               // 最大令牌数
