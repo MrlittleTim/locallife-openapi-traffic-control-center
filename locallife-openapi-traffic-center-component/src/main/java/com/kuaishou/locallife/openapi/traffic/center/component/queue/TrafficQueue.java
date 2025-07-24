@@ -1,5 +1,6 @@
 package com.kuaishou.locallife.openapi.traffic.center.component.queue;
 
+import com.kuaishou.locallife.openapi.traffic.center.component.model.TrafficTask;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
@@ -29,7 +30,6 @@ public class TrafficQueue {
             TrafficTask task = TrafficTask.builder()
                     .taskId((long) (i + 1))
                     .createTime(LocalDateTime.now())
-                    .scheduleTime(LocalDateTime.now())
                     .build();
             TASK_LIST.add(task);
         }

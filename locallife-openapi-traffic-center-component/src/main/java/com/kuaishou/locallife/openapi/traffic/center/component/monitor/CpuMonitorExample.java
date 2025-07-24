@@ -2,7 +2,6 @@ package com.kuaishou.locallife.openapi.traffic.center.component.monitor;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 /**
@@ -18,11 +17,6 @@ public class CpuMonitorExample {
     @Autowired
     private CpuUtilizationMonitor cpuMonitor;
 
-    /**
-     * 定时监控CPU使用率（每30秒执行一次）
-     * 可以根据需要调整执行频率
-     */
-    @Scheduled(fixedRate = 30000) // 30秒
     public void monitorCpuUsage() {
         try {
             // 获取当前进程CPU使用率

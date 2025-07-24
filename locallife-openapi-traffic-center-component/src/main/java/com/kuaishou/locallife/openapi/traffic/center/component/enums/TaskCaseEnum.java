@@ -3,6 +3,11 @@ package com.kuaishou.locallife.openapi.traffic.center.component.enums;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
+import java.util.Arrays;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
 /**
  * @author jiangzhongren <wb_jiangzhongren@kuaishou.com>
  * Created on 2025-07-21
@@ -10,22 +15,22 @@ import lombok.Getter;
 @AllArgsConstructor
 @Getter
 public enum TaskCaseEnum {
-    SC_01(1, "SC-01", "恒定5QPS限流持续释放"),
-    SC_02(2, "SC-02", "5QPS→20QPS阶梯提升（10s后）"),
-    SC_03(3, "SC-03", "释放10s后暂停服务5s"),
-    EX_01(4, "EX-01", "释放到达500QPS后三方开始过载"),
-    EX_02(5, "EX-02", "后端服务波动（5/20QPS随机切换）");
 
-    private final int caseNumId;
-    private final String caseId;
+    FIX_RATE(1, "恒定5QPS限流持续释放"),
+    DYNAMIC_RATE(2, "5QPS→20QPS阶梯提升（10s后）"),
+    SC_03(3, "释放10s后暂停服务5s"),
+    EX_01(4, "释放到达500QPS后三方开始过载"),
+    EX_02(5, "后端服务波动（5/20QPS随机切换）"),
+    UNKNOWN(6, "未知");
+
+    private final int caseId;
     private final String caseDesc;
 
-    public static TaskCaseEnum getTaskCaseEnumByCaseNo(int caseNumId) {
-        for (TaskCaseEnum taskCaseEnum : TaskCaseEnum.values()) {
-            if (taskCaseEnum.getCaseNumId() == caseNumId) {
-                return taskCaseEnum;
-            }
-        }
-        throw new IllegalArgumentException("Invalid caseNumId: " + caseNumId);
+    private static final Map<Integer, TaskCaseEnum> CASE_MAP = Arrays.stream(TaskCaseEnum.values())
+            .collect(Collectors.toMap(TaskCaseEnum::getCaseId, Function.identity()));
+
+    public static TaskCaseEnum of(int caseId) {
+        return CASE_MAP.getOrDefault(caseId, UNKNOWN);
     }
+
 }

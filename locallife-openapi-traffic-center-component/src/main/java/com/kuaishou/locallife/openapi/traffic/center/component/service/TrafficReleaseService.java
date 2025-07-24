@@ -1,0 +1,20 @@
+package com.kuaishou.locallife.openapi.traffic.center.component.service;
+
+import com.kuaishou.locallife.openapi.traffic.center.component.model.ReleaseResult;
+
+/**
+ * @author xiongkun03 <xiongkun03@kuaishou.com>
+ * Created on 2025-07-24
+ */
+public interface TrafficReleaseService {
+
+    ReleaseResult release(long taskId);
+
+    /**
+     * 查询当前三方的实际限流值，QPS
+     */
+    double getLimitRate();
+
+    int getCaseId();
+
+}
