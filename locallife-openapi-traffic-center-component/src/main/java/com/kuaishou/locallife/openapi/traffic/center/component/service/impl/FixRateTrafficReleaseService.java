@@ -76,11 +76,6 @@ public class FixRateTrafficReleaseService implements TrafficReleaseService {
     }
 
     @Override
-    public double getLimitRate() {
-        return rateLimiter.getRate();
-    }
-
-    @Override
     public int getCaseId() {
         return TaskCaseEnum.FIX_RATE.getCaseId();
     }
