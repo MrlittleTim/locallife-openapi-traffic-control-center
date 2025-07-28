@@ -8,6 +8,11 @@ import com.kuaishou.locallife.openapi.traffic.center.component.model.ReleaseResu
  */
 public interface TrafficReleaseService {
 
+    /**
+     * 启动case
+     */
+    void startCase();
+
     ReleaseResult release(long taskId);
 
     /**
