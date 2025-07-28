@@ -22,8 +22,9 @@ public enum ErrorCodeEnum {
     RATE_LIMIT(300, "限流"),
     CIRCUIT_BREAK(400, "熔断"),
     TIMEOUT(500, "超时"),
-    SERVER_ERROR(501, "服务异常"),
-    UNKNOWN(600, "未知异常")
+    SERVER_ERROR(600, "服务异常"),
+    REPEAT_RELEASE_ERROR(700, "重复释放"),
+    UNKNOWN(800, "未知异常")
     ;
 
     private final int code;

@@ -18,5 +18,14 @@ public class TrafficTask {
     private Long taskId;
     private LocalDateTime createTime;
     private LocalDateTime scheduleTime;
+    /**
+     * 失败总次数
+     */
+    private int failCount;
+    /**
+     * 请求总次数
+     */
+    private int requestCount;
+    private boolean releaseResult;
 
 }

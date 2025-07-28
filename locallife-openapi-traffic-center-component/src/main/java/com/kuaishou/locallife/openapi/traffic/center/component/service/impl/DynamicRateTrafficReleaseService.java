@@ -1,18 +1,18 @@
 package com.kuaishou.locallife.openapi.traffic.center.component.service.impl;
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
-
-import org.springframework.stereotype.Service;
-
 import com.google.common.util.concurrent.RateLimiter;
 import com.kuaishou.locallife.openapi.traffic.center.component.enums.ErrorCodeEnum;
 import com.kuaishou.locallife.openapi.traffic.center.component.enums.TaskCaseEnum;
 import com.kuaishou.locallife.openapi.traffic.center.component.model.ReleaseResult;
+import com.kuaishou.locallife.openapi.traffic.center.component.model.TrafficTask;
+import com.kuaishou.locallife.openapi.traffic.center.component.queue.TrafficQueue;
 import com.kuaishou.locallife.openapi.traffic.center.component.service.TrafficReleaseService;
-
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 /**
  * @author xiongkun03 <xiongkun03@kuaishou.com>
@@ -48,7 +48,7 @@ public class DynamicRateTrafficReleaseService implements TrafficReleaseService {
     }
 
     @Override
-    public ReleaseResult release(long taskId) {
+    public ReleaseResult release(long taskId, TrafficTask trafficTask, TrafficQueue trafficQueue) {
         // 尝试获取许可证
         if (!tryAcquire()) {
             return ReleaseResult.fail(ErrorCodeEnum.RATE_LIMIT);
