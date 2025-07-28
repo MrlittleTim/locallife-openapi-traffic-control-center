@@ -17,10 +17,6 @@ public interface TrafficReleaseService {
 
     ReleaseResult release(long taskId, TrafficTask trafficTask, TrafficQueue trafficQueue);
 
-    /**
-     * 查询当前三方的实际限流值，QPS
-     */
-    double getLimitRate();
 
     int getCaseId();
 
