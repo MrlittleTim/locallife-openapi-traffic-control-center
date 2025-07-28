@@ -6,9 +6,9 @@ import org.springframework.stereotype.Service;
 
 import com.kuaishou.locallife.openapi.traffic.center.component.enums.ErrorCodeEnum;
 import com.kuaishou.locallife.openapi.traffic.center.component.enums.TaskCaseEnum;
+import com.kuaishou.locallife.openapi.traffic.center.component.model.RateLimiterWrapper;
 import com.kuaishou.locallife.openapi.traffic.center.component.model.ReleaseResult;
 import com.kuaishou.locallife.openapi.traffic.center.component.service.TrafficReleaseService;
-import com.kuaishou.locallife.openapi.traffic.center.component.model.RateLimiterWrapper;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -30,7 +30,7 @@ public class FixRateTrafficReleaseService implements TrafficReleaseService {
 
     @Override
     public void startCase() {
-        log.info("Starting case {}", getCaseId());
+        log.info("start execute case: {}", getCaseId());
     }
 
     @Override
@@ -42,8 +42,8 @@ public class FixRateTrafficReleaseService implements TrafficReleaseService {
         }
 
         try {
-            // 模拟三方请求耗时，默认sleeep 250ms
-            TimeUnit.MICROSECONDS.sleep(250);
+            // 模拟三方请求耗时，默认sleep 100ms
+            TimeUnit.MICROSECONDS.sleep(100);
         } catch (InterruptedException e) {
             log.error("Interrupted while sleeping", e);
             return ReleaseResult.fail(ErrorCodeEnum.UNKNOWN);

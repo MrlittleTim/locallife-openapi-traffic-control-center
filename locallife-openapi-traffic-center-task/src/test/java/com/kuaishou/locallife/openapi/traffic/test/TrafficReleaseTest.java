@@ -5,6 +5,7 @@ import com.kuaishou.locallife.openapi.traffic.SpringBaseTest;
 import com.kuaishou.locallife.openapi.traffic.center.component.monitor.CpuUtilizationMonitor;
 import com.kuaishou.locallife.openapi.traffic.center.component.queue.TrafficQueue;
 import com.kuaishou.locallife.openapi.traffic.center.component.service.impl.TrafficReleaseServiceFactory;
+
 import org.junit.Test;
 
 import javax.annotation.Resource;
@@ -31,21 +32,22 @@ public class TrafficReleaseTest extends SpringBaseTest {
             trafficQueue.initQueue(QUEUE_SIZE);
             Stopwatch stopwatch = Stopwatch.createStarted();
 
-            doRun(i, trafficQueue, trafficReleaseServiceFactory);
+
+            doRun(i);
 
             // 统计指标
-            statisticsMetrics(stopwatch, trafficQueue);
+            statisticsMetrics(stopwatch);
 
             // 清空队列
             trafficQueue.clearQueue();
         }
     }
 
-    private void doRun(int caseId, TrafficQueue trafficQueue, TrafficReleaseServiceFactory trafficReleaseServiceFactory) {
+    private void doRun(int caseId) {
 
     }
 
-    private void statisticsMetrics(Stopwatch stopwatch, TrafficQueue trafficQueue) {
+    private void statisticsMetrics(Stopwatch stopwatch) {
 
     }
 

@@ -1,7 +1,5 @@
 package com.kuaishou.locallife.openapi.traffic.center.component.service.impl;
 
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 import org.springframework.stereotype.Service;
@@ -29,11 +27,11 @@ public class DynamicRateTrafficReleaseService implements TrafficReleaseService {
 
     private static final RateLimiterWrapper RATE_LIMITER = new RateLimiterWrapper(DEFAULT_PERMITS_PER_SECOND);
 
-    private static final ScheduledExecutorService SCHEDULED_EXECUTOR_SERVICE = Executors.newScheduledThreadPool(1);
 
 
     @Override
     public void startCase() {
+        log.info("start execute case: {}", getCaseId());
         SCHEDULED_EXECUTOR_SERVICE.scheduleAtFixedRate(() -> {
             if (RATE_LIMITER.getLimitRate() < MAX_PERMITS_PER_SECOND) {
                 RATE_LIMITER.setRate(RATE_LIMITER.getLimitRate() + 1);
@@ -50,8 +48,8 @@ public class DynamicRateTrafficReleaseService implements TrafficReleaseService {
         }
 
         try {
-            // 模拟三方请求耗时，默认sleeep 250ms
-            TimeUnit.MICROSECONDS.sleep(250);
+            // 模拟三方请求耗时，默认sleep 100ms
+            TimeUnit.MICROSECONDS.sleep(100);
         } catch (InterruptedException e) {
             log.error("Interrupted while sleeping", e);
             return ReleaseResult.fail(ErrorCodeEnum.UNKNOWN);
