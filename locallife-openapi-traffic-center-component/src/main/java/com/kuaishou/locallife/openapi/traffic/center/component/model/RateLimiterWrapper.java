@@ -11,11 +11,15 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class RateLimiterWrapper {
 
+    /**
+     * 默认限流速率（每秒请求数）
+     */
+    public static final double DEFAULT_PERMITS_PER_SECOND = 10.0;
+
     private RateLimiter rateLimiter;
 
     public RateLimiterWrapper(double defaultPermitsPerSecond) {
         this.rateLimiter = RateLimiter.create(defaultPermitsPerSecond);
-
     }
 
     public void setRate(double permitsPerSecond) {

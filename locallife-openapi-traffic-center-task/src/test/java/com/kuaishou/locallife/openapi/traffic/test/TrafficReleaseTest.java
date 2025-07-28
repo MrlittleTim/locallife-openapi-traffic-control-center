@@ -1,6 +1,7 @@
 package com.kuaishou.locallife.openapi.traffic.test;
 
 import com.google.common.base.Stopwatch;
+import com.google.common.util.concurrent.RateLimiter;
 import com.kuaishou.locallife.openapi.traffic.SpringBaseTest;
 import com.kuaishou.locallife.openapi.traffic.center.component.enums.TaskCaseEnum;
 import com.kuaishou.locallife.openapi.traffic.center.component.model.ReleaseMetric;
@@ -8,11 +9,14 @@ import com.kuaishou.locallife.openapi.traffic.center.component.model.TrafficTask
 import com.kuaishou.locallife.openapi.traffic.center.component.monitor.CpuUtilizationMonitor;
 import com.kuaishou.locallife.openapi.traffic.center.component.queue.TrafficQueue;
 import com.kuaishou.locallife.openapi.traffic.center.component.service.impl.TrafficReleaseServiceFactory;
+
 import lombok.extern.slf4j.Slf4j;
+
 import org.apache.commons.collections4.CollectionUtils;
 import org.junit.Test;
 
 import javax.annotation.Resource;
+
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -23,7 +27,7 @@ import java.util.concurrent.TimeUnit;
 @Slf4j
 public class TrafficReleaseTest extends SpringBaseTest {
 
-    private static final int QUEUE_SIZE = 100;
+    private static final int QUEUE_SIZE = 1000;
 
     @Resource
     private TrafficQueue trafficQueue;
@@ -36,15 +40,16 @@ public class TrafficReleaseTest extends SpringBaseTest {
     public void run() {
         // 执行每个case
         int totalCase = TaskCaseEnum.values().length;
-        for (int i = 1; i <= totalCase; i++) {
+        for (TaskCaseEnum taskCaseEnum : TaskCaseEnum.values()) {
+            int caseId = taskCaseEnum.getCaseId();
             trafficQueue.initQueue(QUEUE_SIZE);
             Stopwatch stopwatch = Stopwatch.createStarted();
 
             // 自行实现该方法，核心的释放逻辑
-            doRun(i, trafficQueue, trafficReleaseServiceFactory);
+            doRun(caseId, trafficQueue, trafficReleaseServiceFactory);
 
             // 收集统计指标
-            collectMetrics(stopwatch, i, trafficQueue);
+            collectMetrics(stopwatch, caseId, trafficQueue);
 
             // 清空队列
             trafficQueue.clearQueue();
@@ -57,9 +62,11 @@ public class TrafficReleaseTest extends SpringBaseTest {
     private void doRun(int caseId, TrafficQueue trafficQueue, TrafficReleaseServiceFactory trafficReleaseServiceFactory) {
         int pageSize = 100;
         List<TrafficTask> unSuccessTasks = trafficQueue.getUnSuccessTasks(pageSize);
+        RateLimiter rateLimiter = RateLimiter.create(15);
         while (CollectionUtils.isNotEmpty(unSuccessTasks)) {
             unSuccessTasks.forEach(trafficTask -> {
                 try {
+                    rateLimiter.acquire();
                     trafficReleaseServiceFactory.release(trafficTask.getTaskId(), caseId, trafficTask, trafficQueue);
                 } catch (Exception e) {
                     log.error("release error, caseId: {}, taskId: {}", caseId, trafficTask.getTaskId(), e);
@@ -71,9 +78,7 @@ public class TrafficReleaseTest extends SpringBaseTest {
     }
 
     private void collectMetrics(Stopwatch stopwatch, int caseId, TrafficQueue trafficQueue) {
-        ReleaseMetric releaseMetric = ReleaseMetric.builder()
-                .caseId(caseId)
-                .build();
+        ReleaseMetric releaseMetric = ReleaseMetric.builder().caseId(caseId).build();
 
         long executeSeconds = stopwatch.elapsed(TimeUnit.SECONDS);
         releaseMetric.setTotalExecuteSecond(executeSeconds);

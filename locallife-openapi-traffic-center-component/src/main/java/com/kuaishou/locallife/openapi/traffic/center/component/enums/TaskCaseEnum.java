@@ -16,11 +16,11 @@ import java.util.stream.Collectors;
 @Getter
 public enum TaskCaseEnum {
 
-    FIX_RATE(1, "三方限流5QPS"),
-    DYNAMIC_RATE(2, "三方限流5QPS→20QPS阶梯提升"),
-    CASE_100(100, "三方限流5QPS，释放过程中，可能暂停服务5s"),
+    FIX_RATE(1, "三方限流10QPS"),
+    DYNAMIC_RATE(2, "三方限流10QPS→20QPS阶梯提升"),
+    CASE_100(100, "三方限流10QPS，释放过程中，可能暂停服务5s"),
     CASE_200(200, "三方限流未知，流量到达X(变化的)值，暂停服务2s"),
-    CASE_300(300, "后端服务波动（5/20QPS随机切换）"),
+    CASE_300(300, "后端服务波动（10/20QPS随机切换）"),
     UNKNOWN(6, "未知");
 
     private final int caseId;
