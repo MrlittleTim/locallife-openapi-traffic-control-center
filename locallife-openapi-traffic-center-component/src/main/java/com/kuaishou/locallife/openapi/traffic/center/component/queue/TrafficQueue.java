@@ -74,6 +74,22 @@ public class TrafficQueue {
         return TASK_LIST.size() - SUCCESS_TASK_IDS.size();
     }
 
+    public int getTotalRequestCount() {
+        return TASK_LIST.stream()
+                .map(TrafficTask::getRequestCount)
+                .reduce(0, Integer::sum);
+    }
+
+    public int getTotalFailCount() {
+        return TASK_LIST.stream()
+                .map(TrafficTask::getFailCount)
+                .reduce(0, Integer::sum);
+    }
+
+    public int getTotalSuccessCount() {
+        return SUCCESS_TASK_IDS.size();
+    }
+
     /**
      * 清空队列
      */

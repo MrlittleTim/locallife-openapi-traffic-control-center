@@ -1,6 +1,8 @@
 package com.kuaishou.locallife.openapi.traffic.center.component.service.impl;
 
 import com.kuaishou.locallife.openapi.traffic.center.component.model.ReleaseResult;
+import com.kuaishou.locallife.openapi.traffic.center.component.model.TrafficTask;
+import com.kuaishou.locallife.openapi.traffic.center.component.queue.TrafficQueue;
 import com.kuaishou.locallife.openapi.traffic.center.component.service.TrafficReleaseService;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.stereotype.Service;
@@ -27,12 +29,12 @@ public class TrafficReleaseServiceFactory implements InitializingBean {
         trafficReleaseServiceList.forEach(service -> serviceMap.put(service.getCaseId(), service));
     }
 
-    public ReleaseResult release(long taskId, int caseId) {
+    public ReleaseResult release(long taskId, int caseId, TrafficTask trafficTask, TrafficQueue trafficQueue) {
         TrafficReleaseService service = serviceMap.get(caseId);
         if (service == null) {
             throw new IllegalArgumentException("not found service for caseId: " + caseId);
         }
-        return service.release(taskId);
+        return service.release(taskId, trafficTask, trafficQueue);
     }
 
 }

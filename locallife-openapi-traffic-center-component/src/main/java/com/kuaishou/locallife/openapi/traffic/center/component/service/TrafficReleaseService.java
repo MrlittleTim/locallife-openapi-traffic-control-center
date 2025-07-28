@@ -4,6 +4,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 
 import com.kuaishou.locallife.openapi.traffic.center.component.model.ReleaseResult;
+import com.kuaishou.locallife.openapi.traffic.center.component.model.TrafficTask;
+import com.kuaishou.locallife.openapi.traffic.center.component.queue.TrafficQueue;
 
 /**
  * @author xiongkun03 <xiongkun03@kuaishou.com>
@@ -18,7 +20,7 @@ public interface TrafficReleaseService {
      */
     void startCase();
 
-    ReleaseResult release(long taskId);
+    ReleaseResult release(long taskId, TrafficTask trafficTask, TrafficQueue trafficQueue);
 
 
     int getCaseId();
