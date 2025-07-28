@@ -1,7 +1,9 @@
 package com.kuaishou.locallife.openapi.traffic.center.component.queue;
 
 import com.kuaishou.locallife.openapi.traffic.center.component.model.TrafficTask;
+
 import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -77,6 +79,7 @@ public class TrafficQueue {
      */
     public void clearQueue() {
         TASK_LIST.clear();
+        SUCCESS_TASK_IDS.clear();
     }
 
 }

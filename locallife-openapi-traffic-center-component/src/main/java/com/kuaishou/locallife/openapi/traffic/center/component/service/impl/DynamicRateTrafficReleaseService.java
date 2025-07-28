@@ -6,9 +6,9 @@ import java.util.concurrent.TimeUnit;
 
 import org.springframework.stereotype.Service;
 
-import com.google.common.util.concurrent.RateLimiter;
 import com.kuaishou.locallife.openapi.traffic.center.component.enums.ErrorCodeEnum;
 import com.kuaishou.locallife.openapi.traffic.center.component.enums.TaskCaseEnum;
+import com.kuaishou.locallife.openapi.traffic.center.component.model.RateLimiterWrapper;
 import com.kuaishou.locallife.openapi.traffic.center.component.model.ReleaseResult;
 import com.kuaishou.locallife.openapi.traffic.center.component.service.TrafficReleaseService;
 
@@ -23,34 +23,29 @@ import lombok.extern.slf4j.Slf4j;
 public class DynamicRateTrafficReleaseService implements TrafficReleaseService {
 
 
-    /**
-     * 默认限流速率（每秒请求数）
-     */
     private static final double DEFAULT_PERMITS_PER_SECOND = 5.0;
 
     private static final double MAX_PERMITS_PER_SECOND = 20.0;
-    /**
-     * 限流器实例 - 每秒允许的请求数
-     * 默认设置为每秒5个请求
-     */
-    private static final RateLimiter rateLimiter = RateLimiter.create(DEFAULT_PERMITS_PER_SECOND);
 
-    private static final ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
+    private static final RateLimiterWrapper RATE_LIMITER = new RateLimiterWrapper(DEFAULT_PERMITS_PER_SECOND);
+
+    private static final ScheduledExecutorService SCHEDULED_EXECUTOR_SERVICE = Executors.newScheduledThreadPool(1);
 
 
     @Override
     public void startCase() {
-        scheduler.scheduleAtFixedRate(() -> {
-            if (getLimitRate() < MAX_PERMITS_PER_SECOND) {
-                setRate(getLimitRate() + 1);
+        SCHEDULED_EXECUTOR_SERVICE.scheduleAtFixedRate(() -> {
+            if (RATE_LIMITER.getLimitRate() < MAX_PERMITS_PER_SECOND) {
+                RATE_LIMITER.setRate(RATE_LIMITER.getLimitRate() + 1);
             }
         }, 10, 1, TimeUnit.SECONDS);
     }
 
     @Override
     public ReleaseResult release(long taskId) {
+
         // 尝试获取许可证
-        if (!tryAcquire()) {
+        if (!RATE_LIMITER.tryAcquire()) {
             return ReleaseResult.fail(ErrorCodeEnum.RATE_LIMIT);
         }
 
@@ -58,43 +53,14 @@ public class DynamicRateTrafficReleaseService implements TrafficReleaseService {
             // 模拟三方请求耗时，默认sleeep 250ms
             TimeUnit.MICROSECONDS.sleep(250);
         } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+            log.error("Interrupted while sleeping", e);
+            return ReleaseResult.fail(ErrorCodeEnum.UNKNOWN);
         }
 
         log.info("Task {} released successfully", taskId);
         return ReleaseResult.success();
     }
 
-    /**
-     * 尝试获取许可证（非阻塞）
-     *
-     * @return true 如果成功获取许可证，false 如果达到限流阈值
-     */
-    public boolean tryAcquire() {
-        boolean acquired = rateLimiter.tryAcquire();
-        if (!acquired) {
-            log.warn("Rate limit exceeded, request rejected");
-        }
-        return acquired;
-    }
-
-    @Override
-    public double getLimitRate() {
-        return rateLimiter.getRate();
-    }
-
-    /**
-     * 动态调整限流速率
-     *
-     * @param permitsPerSecond 新的每秒许可证数量
-     */
-    public void setRate(double permitsPerSecond) {
-        if (permitsPerSecond <= 0) {
-            throw new IllegalArgumentException("Rate must be positive");
-        }
-        rateLimiter.setRate(permitsPerSecond);
-        log.info("Rate limiter rate updated to: {} permits per second", permitsPerSecond);
-    }
 
     @Override
     public int getCaseId() {
