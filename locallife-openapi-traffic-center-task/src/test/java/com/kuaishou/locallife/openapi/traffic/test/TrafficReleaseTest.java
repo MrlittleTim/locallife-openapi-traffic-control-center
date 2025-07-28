@@ -36,7 +36,7 @@ public class TrafficReleaseTest extends SpringBaseTest {
     public void run() {
         // 执行每个case
         int totalCase = TaskCaseEnum.values().length;
-        for (int i = 1; i <= 1; i++) {
+        for (int i = 1; i <= totalCase; i++) {
             trafficQueue.initQueue(QUEUE_SIZE);
             Stopwatch stopwatch = Stopwatch.createStarted();
 
