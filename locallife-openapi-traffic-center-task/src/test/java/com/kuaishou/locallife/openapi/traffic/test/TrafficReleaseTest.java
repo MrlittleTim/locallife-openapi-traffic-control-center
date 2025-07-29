@@ -62,11 +62,9 @@ public class TrafficReleaseTest extends SpringBaseTest {
     private void doRun(int caseId, TrafficQueue trafficQueue, TrafficReleaseServiceFactory trafficReleaseServiceFactory) {
         int pageSize = 100;
         List<TrafficTask> unSuccessTasks = trafficQueue.getUnSuccessTasks(pageSize);
-        RateLimiter rateLimiter = RateLimiter.create(15);
         while (CollectionUtils.isNotEmpty(unSuccessTasks)) {
             unSuccessTasks.forEach(trafficTask -> {
                 try {
-                    rateLimiter.acquire();
                     trafficReleaseServiceFactory.release(trafficTask.getTaskId(), caseId, trafficTask, trafficQueue);
                 } catch (Exception e) {
                     log.error("release error, caseId: {}, taskId: {}", caseId, trafficTask.getTaskId(), e);
