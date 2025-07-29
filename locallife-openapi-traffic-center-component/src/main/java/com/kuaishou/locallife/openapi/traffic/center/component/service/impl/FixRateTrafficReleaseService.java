@@ -1,5 +1,7 @@
 package com.kuaishou.locallife.openapi.traffic.center.component.service.impl;
 
+import static com.kuaishou.locallife.openapi.traffic.center.component.model.RateLimiterWrapper.DEFAULT_PERMITS_PER_SECOND;
+
 import java.time.LocalDateTime;
 import java.util.concurrent.TimeUnit;
 
@@ -26,10 +28,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 @Service
 public class FixRateTrafficReleaseService implements TrafficReleaseService {
-    /**
-     * 默认限流速率（每秒请求数）
-     */
-    private static final double DEFAULT_PERMITS_PER_SECOND = 5.0;
+
     /**
      * 限流器实例 - 每秒允许的请求数
      * 默认设置为每秒5个请求
