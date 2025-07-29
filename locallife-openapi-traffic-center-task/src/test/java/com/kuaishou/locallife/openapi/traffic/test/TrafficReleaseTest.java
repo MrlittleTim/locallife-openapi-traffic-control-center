@@ -2,10 +2,11 @@ package com.kuaishou.locallife.openapi.traffic.test;
 
 import com.google.common.base.Stopwatch;
 import com.kuaishou.locallife.openapi.traffic.SpringBaseTest;
+import com.kuaishou.locallife.openapi.traffic.center.component.MetricHelper;
 import com.kuaishou.locallife.openapi.traffic.center.component.enums.TaskCaseEnum;
 import com.kuaishou.locallife.openapi.traffic.center.component.model.ReleaseMetric;
 import com.kuaishou.locallife.openapi.traffic.center.component.model.TrafficTask;
-import com.kuaishou.locallife.openapi.traffic.center.component.monitor.CpuUtilizationMonitor;
+import com.kuaishou.locallife.openapi.traffic.center.component.monitor.CpuMonitorTask;
 import com.kuaishou.locallife.openapi.traffic.center.component.queue.TrafficQueue;
 import com.kuaishou.locallife.openapi.traffic.center.component.service.impl.TrafficReleaseServiceFactory;
 import lombok.extern.slf4j.Slf4j;
@@ -13,41 +14,73 @@ import org.apache.commons.collections4.CollectionUtils;
 import org.junit.Test;
 
 import javax.annotation.Resource;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-/**
- * @author jiangzhongren <wb_jiangzhongren@kuaishou.com>
- * Created on 2025-07-21
- */
 @Slf4j
 public class TrafficReleaseTest extends SpringBaseTest {
 
-    private static final int QUEUE_SIZE = 100;
+    private static final int QUEUE_SIZE = 2000;
+    private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     @Resource
     private TrafficQueue trafficQueue;
     @Resource
     private TrafficReleaseServiceFactory trafficReleaseServiceFactory;
     @Resource
-    private CpuUtilizationMonitor cpuUtilizationMonitor;
+    private CpuMonitorTask cpuMonitorTask;
 
     @Test
     public void run() {
+        List<ReleaseMetric> metrics = new ArrayList<>();
         // 执行每个case
         int totalCase = TaskCaseEnum.values().length;
         for (int i = 1; i <= totalCase; i++) {
             trafficQueue.initQueue(QUEUE_SIZE);
             Stopwatch stopwatch = Stopwatch.createStarted();
+            long startTime = System.currentTimeMillis();
 
             // 自行实现该方法，核心的释放逻辑
             doRun(i, trafficQueue, trafficReleaseServiceFactory);
 
             // 收集统计指标
-            collectMetrics(stopwatch, i, trafficQueue);
+            ReleaseMetric releaseMetric = getMetrics(stopwatch, i, trafficQueue, startTime);
+            metrics.add(releaseMetric);
 
             // 清空队列
             trafficQueue.clearQueue();
+        }
+
+        // 计算最大CPU使用率
+        for (ReleaseMetric metric : metrics) {
+            double maxCpuUtilization = MetricHelper.getMaxCpuUtilization(cpuMonitorTask.getCpuUtilizationList(),
+                    metric.getStartTime(), metric.getEndTime());
+            metric.setMaxCpuUtilization(maxCpuUtilization);
+            log.info("caseId: {}, maxCpuUtilization: {}", metric.getCaseId(), maxCpuUtilization);
+        }
+
+
+        // 输出每个case的指标
+        for (ReleaseMetric metric : metrics) {
+            log.info("caseId: {}, caseDesc: {}, startTime: {}, endTime: {}, totalExecuteSecond: {}, totalCount: {}, " +
+                            "totalSuccessCount: {}, totalFailCount: {}, " +
+                            "successRate: {}, failRate: {}, maxCpuUtilization: {}%",
+                    metric.getCaseId(),
+                    TaskCaseEnum.of(metric.getCaseId()).getCaseDesc(),
+                    formatTimestamp(metric.getStartTime()),
+                    formatTimestamp(metric.getEndTime()),
+                    metric.getTotalExecuteSecond(),
+                    metric.getTotalCount(),
+                    metric.getTotalSuccessCount(),
+                    metric.getTotalFailCount(),
+                    metric.getSuccessRate(),
+                    metric.getFailRate(),
+                    metric.getMaxCpuUtilization());
         }
     }
 
@@ -70,9 +103,12 @@ public class TrafficReleaseTest extends SpringBaseTest {
         }
     }
 
-    private void collectMetrics(Stopwatch stopwatch, int caseId, TrafficQueue trafficQueue) {
+    private ReleaseMetric getMetrics(Stopwatch stopwatch, int caseId, TrafficQueue trafficQueue, long startTime) {
+        long endTime = System.currentTimeMillis();
         ReleaseMetric releaseMetric = ReleaseMetric.builder()
                 .caseId(caseId)
+                .startTime(startTime)
+                .endTime(endTime)
                 .build();
 
         long executeSeconds = stopwatch.elapsed(TimeUnit.SECONDS);
@@ -84,12 +120,27 @@ public class TrafficReleaseTest extends SpringBaseTest {
 
         releaseMetric.setSuccessRate(1.0 * trafficQueue.getTotalSuccessCount() / trafficQueue.getTotalRequestCount());
         releaseMetric.setFailRate(1 - releaseMetric.getSuccessRate());
-        log.info("caseId: {}, totalExecuteSecond: {}秒, totalCount: {}, totalSuccessCount: {}, totalFailCount: {}, " +
-                        "successRate: {}, failRate: {}",
-                caseId, executeSeconds, releaseMetric.getTotalCount(),
+
+        // 格式化时间戳为可读格式
+        String startTimeStr = formatTimestamp(startTime);
+        String endTimeStr = formatTimestamp(endTime);
+
+        log.info("caseId: {}, 开始时间: {}, 结束时间: {}, totalExecuteSecond: {}秒, totalCount: {}, " +
+                        "totalSuccessCount: {}, totalFailCount: {}, successRate: {}, failRate: {}",
+                caseId, startTimeStr, endTimeStr, executeSeconds, releaseMetric.getTotalCount(),
                 releaseMetric.getTotalSuccessCount(), releaseMetric.getTotalFailCount(),
                 releaseMetric.getSuccessRate(), releaseMetric.getFailRate());
+        return releaseMetric;
     }
 
-
+    /**
+     * 将timestamp转换为可读时间格式
+     */
+    private String formatTimestamp(long timestamp) {
+        LocalDateTime dateTime = LocalDateTime.ofInstant(
+                Instant.ofEpochMilli(timestamp),
+                ZoneId.systemDefault()
+        );
+        return dateTime.format(DATE_TIME_FORMATTER);
+    }
 }
