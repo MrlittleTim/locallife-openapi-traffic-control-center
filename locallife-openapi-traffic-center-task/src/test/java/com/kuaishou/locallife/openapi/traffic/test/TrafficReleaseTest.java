@@ -1,13 +1,5 @@
 package com.kuaishou.locallife.openapi.traffic.test;
 
-import java.util.List;
-import java.util.concurrent.TimeUnit;
-
-import javax.annotation.Resource;
-
-import org.apache.commons.collections4.CollectionUtils;
-import org.junit.Test;
-
 import com.google.common.base.Stopwatch;
 import com.kuaishou.locallife.openapi.traffic.SpringBaseTest;
 import com.kuaishou.locallife.openapi.traffic.center.component.MetricHelper;
@@ -18,7 +10,6 @@ import com.kuaishou.locallife.openapi.traffic.center.component.monitor.CpuMonito
 import com.kuaishou.locallife.openapi.traffic.center.component.queue.TrafficQueue;
 import com.kuaishou.locallife.openapi.traffic.center.component.service.TrafficReleaseService;
 import com.kuaishou.locallife.openapi.traffic.center.component.service.impl.TrafficReleaseServiceFactory;
-
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.junit.Test;
@@ -37,7 +28,6 @@ public class TrafficReleaseTest extends SpringBaseTest {
 
     private static final int QUEUE_SIZE = 2000;
     private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-    private static final int QUEUE_SIZE = 1000;
 
     @Resource
     private TrafficQueue trafficQueue;
@@ -50,7 +40,6 @@ public class TrafficReleaseTest extends SpringBaseTest {
     public void run() {
         List<ReleaseMetric> metrics = new ArrayList<>();
         // 执行每个case
-        int totalCase = TaskCaseEnum.values().length;
         for (TaskCaseEnum taskCaseEnum : TaskCaseEnum.values()) {
             int caseId = taskCaseEnum.getCaseId();
             trafficQueue.initQueue(QUEUE_SIZE);
@@ -61,7 +50,7 @@ public class TrafficReleaseTest extends SpringBaseTest {
             doRun(caseId, trafficQueue, trafficReleaseServiceFactory);
 
             // 收集统计指标
-            ReleaseMetric releaseMetric = getMetrics(stopwatch, i, trafficQueue, startTime);
+            ReleaseMetric releaseMetric = getMetrics(stopwatch, caseId, trafficQueue, startTime);
             metrics.add(releaseMetric);
 
             // 清空队列
