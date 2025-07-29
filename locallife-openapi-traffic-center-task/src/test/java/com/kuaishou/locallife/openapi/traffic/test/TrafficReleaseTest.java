@@ -15,6 +15,7 @@ import com.kuaishou.locallife.openapi.traffic.center.component.model.ReleaseMetr
 import com.kuaishou.locallife.openapi.traffic.center.component.model.TrafficTask;
 import com.kuaishou.locallife.openapi.traffic.center.component.monitor.CpuUtilizationMonitor;
 import com.kuaishou.locallife.openapi.traffic.center.component.queue.TrafficQueue;
+import com.kuaishou.locallife.openapi.traffic.center.component.service.TrafficReleaseService;
 import com.kuaishou.locallife.openapi.traffic.center.component.service.impl.TrafficReleaseServiceFactory;
 
 import lombok.extern.slf4j.Slf4j;
@@ -59,12 +60,17 @@ public class TrafficReleaseTest extends SpringBaseTest {
      * 该方法只是一个示例，请重新实现该方法！！！
      */
     private void doRun(int caseId, TrafficQueue trafficQueue, TrafficReleaseServiceFactory trafficReleaseServiceFactory) {
+        TrafficReleaseService trafficReleaseService = trafficReleaseServiceFactory.getTrafficReleaseService(caseId);
+        // 每个case执行前，必须先调用startCase方法
+        // 每个case执行前，必须先调用startCase方法
+        // 每个case执行前，必须先调用startCase方法
+        trafficReleaseService.startCase();
         int pageSize = 100;
         List<TrafficTask> unSuccessTasks = trafficQueue.getUnSuccessTasks(pageSize);
         while (CollectionUtils.isNotEmpty(unSuccessTasks)) {
             unSuccessTasks.forEach(trafficTask -> {
                 try {
-                    trafficReleaseServiceFactory.release(trafficTask.getTaskId(), caseId, trafficTask, trafficQueue);
+                    trafficReleaseService.release(trafficTask.getTaskId(), trafficTask, trafficQueue);
                 } catch (Exception e) {
                     log.error("release error, caseId: {}, taskId: {}", caseId, trafficTask.getTaskId(), e);
                 }
