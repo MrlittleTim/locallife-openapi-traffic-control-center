@@ -1,7 +1,14 @@
 package com.kuaishou.locallife.openapi.traffic.test;
 
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+import javax.annotation.Resource;
+
+import org.apache.commons.collections4.CollectionUtils;
+import org.junit.Test;
+
 import com.google.common.base.Stopwatch;
-import com.google.common.util.concurrent.RateLimiter;
 import com.kuaishou.locallife.openapi.traffic.SpringBaseTest;
 import com.kuaishou.locallife.openapi.traffic.center.component.enums.TaskCaseEnum;
 import com.kuaishou.locallife.openapi.traffic.center.component.model.ReleaseMetric;
@@ -11,14 +18,6 @@ import com.kuaishou.locallife.openapi.traffic.center.component.queue.TrafficQueu
 import com.kuaishou.locallife.openapi.traffic.center.component.service.impl.TrafficReleaseServiceFactory;
 
 import lombok.extern.slf4j.Slf4j;
-
-import org.apache.commons.collections4.CollectionUtils;
-import org.junit.Test;
-
-import javax.annotation.Resource;
-
-import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 /**
  * @author jiangzhongren <wb_jiangzhongren@kuaishou.com>
