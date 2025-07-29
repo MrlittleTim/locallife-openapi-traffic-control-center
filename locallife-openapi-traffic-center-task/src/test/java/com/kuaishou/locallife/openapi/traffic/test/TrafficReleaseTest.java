@@ -1,5 +1,13 @@
 package com.kuaishou.locallife.openapi.traffic.test;
 
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+import javax.annotation.Resource;
+
+import org.apache.commons.collections4.CollectionUtils;
+import org.junit.Test;
+
 import com.google.common.base.Stopwatch;
 import com.kuaishou.locallife.openapi.traffic.SpringBaseTest;
 import com.kuaishou.locallife.openapi.traffic.center.component.MetricHelper;
@@ -8,7 +16,9 @@ import com.kuaishou.locallife.openapi.traffic.center.component.model.ReleaseMetr
 import com.kuaishou.locallife.openapi.traffic.center.component.model.TrafficTask;
 import com.kuaishou.locallife.openapi.traffic.center.component.monitor.CpuMonitorTask;
 import com.kuaishou.locallife.openapi.traffic.center.component.queue.TrafficQueue;
+import com.kuaishou.locallife.openapi.traffic.center.component.service.TrafficReleaseService;
 import com.kuaishou.locallife.openapi.traffic.center.component.service.impl.TrafficReleaseServiceFactory;
+
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.junit.Test;
@@ -27,6 +37,7 @@ public class TrafficReleaseTest extends SpringBaseTest {
 
     private static final int QUEUE_SIZE = 2000;
     private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    private static final int QUEUE_SIZE = 1000;
 
     @Resource
     private TrafficQueue trafficQueue;
@@ -40,13 +51,14 @@ public class TrafficReleaseTest extends SpringBaseTest {
         List<ReleaseMetric> metrics = new ArrayList<>();
         // 执行每个case
         int totalCase = TaskCaseEnum.values().length;
-        for (int i = 1; i <= totalCase; i++) {
+        for (TaskCaseEnum taskCaseEnum : TaskCaseEnum.values()) {
+            int caseId = taskCaseEnum.getCaseId();
             trafficQueue.initQueue(QUEUE_SIZE);
             Stopwatch stopwatch = Stopwatch.createStarted();
             long startTime = System.currentTimeMillis();
 
             // 自行实现该方法，核心的释放逻辑
-            doRun(i, trafficQueue, trafficReleaseServiceFactory);
+            doRun(caseId, trafficQueue, trafficReleaseServiceFactory);
 
             // 收集统计指标
             ReleaseMetric releaseMetric = getMetrics(stopwatch, i, trafficQueue, startTime);
@@ -88,12 +100,17 @@ public class TrafficReleaseTest extends SpringBaseTest {
      * 该方法只是一个示例，请重新实现该方法！！！
      */
     private void doRun(int caseId, TrafficQueue trafficQueue, TrafficReleaseServiceFactory trafficReleaseServiceFactory) {
+        TrafficReleaseService trafficReleaseService = trafficReleaseServiceFactory.getTrafficReleaseService(caseId);
+        // 每个case执行前，必须先调用startCase方法
+        // 每个case执行前，必须先调用startCase方法
+        // 每个case执行前，必须先调用startCase方法
+        trafficReleaseService.startCase();
         int pageSize = 100;
         List<TrafficTask> unSuccessTasks = trafficQueue.getUnSuccessTasks(pageSize);
         while (CollectionUtils.isNotEmpty(unSuccessTasks)) {
             unSuccessTasks.forEach(trafficTask -> {
                 try {
-                    trafficReleaseServiceFactory.release(trafficTask.getTaskId(), caseId, trafficTask, trafficQueue);
+                    trafficReleaseService.release(trafficTask.getTaskId(), trafficTask, trafficQueue);
                 } catch (Exception e) {
                     log.error("release error, caseId: {}, taskId: {}", caseId, trafficTask.getTaskId(), e);
                 }
