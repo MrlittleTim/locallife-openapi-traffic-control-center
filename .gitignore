@@ -194,3 +194,4 @@ $RECYCLE.BIN/
 *.lnk
 /.venv/
 /docs/
+/build/logs/
