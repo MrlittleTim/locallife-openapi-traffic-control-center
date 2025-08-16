@@ -21,6 +21,7 @@ public enum TaskCaseEnum {
     CASE_100(100, "三方限流10QPS，释放过程中，可能暂停服务5s"),
     CASE_200(200, "三方限流未知，流量到达X(变化的)值，暂停服务2s"),
     CASE_300(300, "后端服务波动（10/20QPS随机切换）"),
+    ADAPTIVE(500, "自适应平滑释放（AIMD+PID+斜率限制+EMA）"),
     UNKNOWN(6, "未知");
 
     private final int caseId;

@@ -33,7 +33,7 @@ public class RateLimiterWrapper {
     public boolean tryAcquire() {
         boolean acquired = rateLimiter.tryAcquire();
         if (!acquired) {
-            log.warn("Rate limit exceeded, request rejected");
+            log.debug("Rate limit exceeded, request rejected");
         }
         return acquired;
     }

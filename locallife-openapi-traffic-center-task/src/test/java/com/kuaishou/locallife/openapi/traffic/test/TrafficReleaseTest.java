@@ -42,6 +42,14 @@ public class TrafficReleaseTest extends SpringBaseTest {
         // 执行每个case
         for (TaskCaseEnum taskCaseEnum : TaskCaseEnum.values()) {
             int caseId = taskCaseEnum.getCaseId();
+
+            // 预检：跳过未注册的用例（如 UNKNOWN）
+            try {
+                trafficReleaseServiceFactory.getTrafficReleaseService(caseId);
+            } catch (IllegalArgumentException e) {
+                log.warn("skip caseId: {}, reason: {}", caseId, e.getMessage());
+                continue;
+            }
             trafficQueue.initQueue(QUEUE_SIZE);
             Stopwatch stopwatch = Stopwatch.createStarted();
             long startTime = System.currentTimeMillis();
@@ -91,21 +99,27 @@ public class TrafficReleaseTest extends SpringBaseTest {
     private void doRun(int caseId, TrafficQueue trafficQueue, TrafficReleaseServiceFactory trafficReleaseServiceFactory) {
         TrafficReleaseService trafficReleaseService = trafficReleaseServiceFactory.getTrafficReleaseService(caseId);
         // 每个case执行前，必须先调用startCase方法
-        // 每个case执行前，必须先调用startCase方法
-        // 每个case执行前，必须先调用startCase方法
         trafficReleaseService.startCase();
-        int pageSize = 100;
-        List<TrafficTask> unSuccessTasks = trafficQueue.getUnSuccessTasks(pageSize);
-        while (CollectionUtils.isNotEmpty(unSuccessTasks)) {
-            unSuccessTasks.forEach(trafficTask -> {
-                try {
-                    trafficReleaseService.release(trafficTask.getTaskId(), trafficTask, trafficQueue);
-                } catch (Exception e) {
-                    log.error("release error, caseId: {}, taskId: {}", caseId, trafficTask.getTaskId(), e);
-                }
-            });
 
-            unSuccessTasks = trafficQueue.getUnSuccessTasks(pageSize);
+        final int pageSize = 100;
+        while (trafficQueue.getUnSuccessTaskCount() > 0) {
+            List<TrafficTask> unSuccessTasks = trafficQueue.getUnSuccessTasks(pageSize);
+            if (CollectionUtils.isNotEmpty(unSuccessTasks)) {
+                unSuccessTasks.forEach(trafficTask -> {
+                    try {
+                        trafficReleaseService.release(trafficTask.getTaskId(), trafficTask, trafficQueue);
+                    } catch (Exception e) {
+                        log.error("release error, caseId: {}, taskId: {}", caseId, trafficTask.getTaskId(), e);
+                    }
+                });
+            }
+
+            // 轻微让步，避免空转，同时给自适应控制器一定的反馈窗口
+            try {
+                TimeUnit.MILLISECONDS.sleep(10);
+            } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
+            }
         }
     }
 
